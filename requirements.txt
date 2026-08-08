@@ -1,6 +1,9 @@
 dspy_ai==2.4.9
 wikipedia==1.4.0
-sentence-transformers
+# >=2.3.0: 2.2.2 imports huggingface_hub.cached_download, removed in
+# huggingface_hub 0.26. Without this floor the resolver backtracks to 2.2.2
+# (its metadata declares no dependencies) and `import knowledge_storm` fails.
+sentence-transformers>=2.3.0
 toml
 langchain-text-splitters
 trafilatura
